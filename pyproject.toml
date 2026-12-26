@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "snookerapi"
+dynamic = ["version"]
+description = "Official Python client for the Snooker API: snooker results since 1927, frame scores, live scores, players, draws, world rankings, century breaks and 147s."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Snooker API" }]
+keywords = [
+    "snooker", "snooker api", "snooker data", "snooker results", "snooker scores", "live snooker scores", "frame scores",
+    "snooker statistics", "snooker rankings", "world snooker championship", "century breaks", "147", "maximum break",
+    "head to head", "sports data", "sports api", "sdk", "asyncio",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: AsyncIO",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.26,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://snookerapi.net"
+Documentation = "https://snookerapi.net/documentation"
+Source = "https://github.com/Snooker-API/python-sdk"
+Issues = "https://github.com/Snooker-API/python-sdk/issues"
+Changelog = "https://github.com/Snooker-API/python-sdk/blob/main/CHANGELOG.md"
+Support = "https://snookerapi.net/support"
+
+[tool.hatch.version]
+path = "src/snookerapi/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/snookerapi"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/snookerapi", "tests", "examples", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+files = ["src/snookerapi"]
