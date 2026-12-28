@@ -49,7 +49,7 @@ Older matches often have a result without their frames. `snooker.events.coverage
 ## Install
 
 ```bash
-pip install git+https://github.com/Snooker-API/python-sdk
+pip install snookerapi
 ```
 
 Python 3.9 or newer. The only dependency is [httpx](https://www.python-httpx.org).
